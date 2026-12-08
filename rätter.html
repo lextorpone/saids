@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Semantisk layout — Exempel</title>
+  <style>
+    body {
+   background-image: url("meny.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    }
+    :root{
+      --max-width:800px;
+      --gap:1rem;
+      --accent:#2563eb;
+      --muted:#666;
+      
+    }
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;color:#111;background:var(--bg)}
+    .site{max-width:var(--max-width);margin:0 auto;padding:0 var(--gap);display:flex;flex-direction:column;min-height:100vh}
+
+    /* Menyrad */
+    .site-nav{background:#fff;border-bottom:1px solid #e6edf6;position:sticky;top:0;z-index:1000}
+    .site-nav .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:.6rem 0;position:relative}
+    .brand{font-weight:700;color:var(--accent);text-decoration:none}
+
+    nav ul{list-style:none;margin:0;padding:0;display:flex;gap:.6rem;transition:max-height .3s ease, opacity .3s ease;overflow:hidden}
+    nav a{display:inline-block;padding:.5rem .75rem;text-decoration:none;color:inherit;border-radius:.375rem}
+    nav a:hover, nav a:focus{background:rgba(37,99,235,.08);outline:none}
+
+    /* Hamburgerknapp */
+    .menu-toggle{display:none;background:none;border:none;font-size:1.8rem;cursor:pointer;position:absolute;right:0;top:50%;transform:translateY(-50%)}
+
+    /* Header */
+    .site-header{padding:2rem 0;
+        
+        text-align:center}
+    .site-header h1{margin:.25rem 0;font-size:1.8rem}
+    .site-header p{margin:0;color:var(--muted)}
+
+    /* Content area */
+    .site-content{flex:1;display:flex;
+        
+         background-image: url("meny.png");
+        justify-content:center}
+    .content-main{
+        
+        padding:1.5rem;
+        border-radius:.5rem;
+        box-shadow:0 1px 2px rgba(238, 241, 244, 0.938);
+        width:100%;max-width:var(--max-width)}
+         .content-main p{
+
+             color: #f4eeee;
+             font-weight: bold;
+             font-size: 40;
+         }
+               .content-main li{
+
+             color: #f4eeee;
+             font-weight: bold;
+             font-size: 40;
+         }
+         .content-main h3 {
+          color: gold;
+          font-size: 1.6rem;
+          font-weight: bold;
+            }
+    /* Footer */
+    .site-footer{padding:1rem 0;color:var(--muted);text-align:center;font-size:.9rem}
+
+    /* Små skärmar */
+    @media (max-width:900px){
+      nav ul{flex-direction:column;gap:0;max-height:0;opacity:0;background:#fff;position:absolute;top:100%;right:0;left:0;border-bottom:1px solid #e6edf6}
+      nav ul.show{max-height:500px;opacity:1}
+      nav a{padding:1rem;border-top:1px solid #e6edf6}
+      .menu-toggle{display:block}
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <!-- Menyrad högst upp -->
+    <header class="site-nav" role="banner">
+      <div class="nav-inner" style="width:100%">
+        <a class="brand" href="#">Golden plate</a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="main-menu">☰</button>
+           <nav>
+            <ul>
+                <li><a href="Test.html">Hem</a></li>
+                <li><a href="omoss.html">Om oss</a></li>
+                <li><a href="rätter.html">Våra rätter</a></li>
+                  <li><a href="boka.html">Boka bord</a></li>
+                <li><a href="kontakt.html">Kontakt</a></li>
+            </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Sidans header (rubrik + ingress) -->
+    <header class="site-header" role="region" aria-labelledby="page-title">
+      <h1 id="page-title">Meny</h1>
+     
+    </header>
+
+    <!-- Huvudinnehåll -->
+    <main class="site-content" role="main">
+      <article class="content-main" aria-labelledby="article-title">
+        
+        
+
+        <section aria-labelledby="sec-1">
+          <h3 id="sec-1">Japansk mat</h3>
+          <p>Sushi 125kr</p>
+          <p>Ramen 130kr</p>
+          <p>Temura 90kr</p>
+          <p>Onigiri 90kr</p>
+        </section>
+
+        <section aria-labelledby="sec-2">
+          <h3 id="sec-2">Arabisk mat</h3>
+          <p>Falafel 25kr</p>
+          <p>Hummus 30kr</p>
+          <p>Shawarma 120kr</p>
+          <p>Maqluba 150kr</p>
+          <ul>
+            <li>Punkt 1</li>
+            <li>Punkt 2</li>
+            <li>Punkt 3</li>
+          </ul>
+        </section>
+        <section aria-labelledby="sec-2">
+          <h3 id="sec-2">Svensk mat</h3>
+          <p>köttbullar 25kr</p>
+          <p>Gravlax 30kr</p>
+          <p>Raggmunk 120kr</p>
+          <p>Ärtsoppa 40kr</p>
+          
+        </section>
+      </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <small>&copy; <span id="year">2025</span> MinSite. Alla rättigheter förbehållna.</small>
+    </footer>
+  </div>
+
+  <script>
+    // Uppdatera årtal automatiskt
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Hamburgermeny
+    const toggleBtn = document.querySelector('.menu-toggle');
+    const menu = document.getElementById('main-menu');
+
+    toggleBtn.addEventListener('click', () => {
+      menu.classList.toggle('show');
+      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-expanded', !expanded);
+    });
+  </script>
+</body>
+</html>
